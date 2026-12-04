@@ -1,6 +1,6 @@
 ---
 created: 2026-06-02 21:45
-updated: 2026-06-02 21:45
+updated: 2026-12-04
 ---
 # 用户工具偏好
 
@@ -39,9 +39,10 @@ updated: 2026-06-02 21:45
   - **不要自动加 tag**——用户手动加
   - `obsidian_append_content` MCP 工具可靠；`obsidian_delete_file` 不稳定（让用户手动删）
 
-* **文献**：Zotero（含全文）
-  - 引用文章时可用 `zotero_get_item_fulltext` 获取全文做精读
-  - 不要用 web_search 找文章——优先 Zotero
+* **文献**：Zotero（含全文）与 Scientific Literature 插件分工
+  - 单篇精读、核实已知文献与复用个人库时优先 Zotero（可用 `zotero_get_item_fulltext` 或对应 Zotero MCP 获取全文），不要随意用 `web_search` 找文章
+  - 跨多篇公开文献与补充材料批量抽取对照数据表（需原文定位溯源）时，可用 `dataset-curator` / `paper-finder`（未公开研究数据不外传）
+  - 全稿定稿（含完整参考文献列表的 PDF / Markdown）投稿前终审时，可用 `citation-checker` 核验书目存在性与正文引文依据（日常分段润色不触发）
   - 不确定的引用一律标 `[CITATION NEEDED]`，绝不编造
 
 * **协作笔记**：Notion（次要）

@@ -1,6 +1,6 @@
 ---
 created: 2026-06-02 21:45
-updated: 2026-06-02 21:45
+updated: 2026-12-04
 ---
 # Task: Self-review / 投稿前自查
 
@@ -126,6 +126,7 @@ Self-review **不是再读一遍**，而是**用 reviewer 视角扫雷**。
 - [ ] 引用格式按期刊规范
 - [ ] 自引比例 < 20%
 - [ ] 没 [CITATION NEEDED] 残留
+- [ ] 含完整参考文献列表的全文 PDF / Markdown 投稿终审前，若环境已装 Scientific Literature 插件，主动建议或调用 `citation-checker` 核验引用存在性与正文论断依据（日常分段润色不触发）
 
 ### 全局
 - [ ] 数字一致性（abstract / results / figure caption / supplementary）
@@ -288,7 +289,7 @@ Suggested wording: [如果需要修改，给出修改后的措辞]
 参考 `meta/user_tools.md`：
 
 - 语法层：Grammarly / Writefull
-- 引用层：Zotero
+- 引用层：Zotero（日常单篇与个人库管理）；含完整参考文献的全文定稿终审可配合 `citation-checker` 做存在性与原文支撑审计
 - 数字一致性：搜索全文关键数字（如 "184 candidate"）
 - 缩写一致性：搜索全文每个缩写第一次出现位置
 

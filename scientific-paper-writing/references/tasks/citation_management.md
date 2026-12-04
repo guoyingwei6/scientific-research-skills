@@ -1,6 +1,6 @@
 ---
 created: 2026-06-02 21:45
-updated: 2026-06-02 21:45
+updated: 2026-12-04
 ---
 # Task: Citation management / 引用管理
 
@@ -11,7 +11,7 @@ updated: 2026-06-02 21:45
 
 - `meta/constitution.md`：引用宪法
 - `meta/reviewer_psychology.md`：第 3 大怀疑信号 = 引用支持力度不够
-- `meta/user_tools.md`：用户用 Zotero,Claude 不要用 web_search 找文章
+- `meta/user_tools.md`：单篇精读与个人库复用优先 Zotero（不随意用 `web_search` 找文章）；多篇批量抽表对比可用 `dataset-curator` / `paper-finder`，全稿定稿查引文可用 `citation-checker`
 
 ---
 
@@ -205,3 +205,4 @@ updated: 2026-06-02 21:45
 - [ ] 没有引用与 claim 实际相反
 - [ ] 同一论文每次引用形式一致
 - [ ] DOI / PMID 在 BibTeX 里齐
+- [ ] 定稿全文（含完整参考文献列表的 PDF / Markdown）已用 `citation-checker`（若已安装）做书目核验与正文 claim 支持度审计
