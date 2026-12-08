@@ -184,6 +184,8 @@
 
 专利工作台 Skill，适用于 Claude Desktop、Codex 等具备文件读取、联网检索和文档写入能力的 Agent。它可以把项目材料、代码、设计文档或 PPT 转成候选专利点，进一步生成结构化技术交底书草稿；在已有通知书、对比文件和原申请文件时，也可辅助拆解审查意见并草拟答复文本。
 
+本 skill 聚焦**零环境依赖、纯 Markdown 跨 Agent 轻量工作流**，核心特色为交底阶段前置“创造性储备”、四层退守创造性论证方法论与审查意见答复辅助；若需要本地 Python 检索爬虫、申请文件四件套、向量案例库或完整 Word 自动导出等重型工具链，推荐直接使用上游 [`handsomestWei/patent-disclosure-skill`](https://github.com/handsomestWei/patent-disclosure-skill)（两者定位互补、可并存使用）。
+
 ### 可以帮你做什么
 
 - 收集技术主题、项目材料、发明人、权利人、输出路径和脱敏要求。
@@ -223,6 +225,7 @@
 | 通用专利写作 prompt | 包含项目扫描、专利点挖掘、查新、交底书撰写、自检和迭代处理。 |
 | 只适用于 Claude Code 的专利流程 | 已改成跨 Agent 工作流：Claude Desktop、Codex 或其他具备文件/联网/写入能力的工具均可使用；Desktop Commander 只是 Claude Desktop 的可选增强方式。 |
 | 手工交底书模板 | 在撰写前先分析技术问题、技术效果、现有技术区别和权利要求雏形。 |
+| 重型上游工具包（如 [`handsomestWei/patent-disclosure-skill`](https://github.com/handsomestWei/patent-disclosure-skill)） | 上游提供 10 模块全链路与本地 Python/Playwright/向量库/Word 脚本；本 skill 坚持零环境依赖、纯文本开箱即用，并突出交底阶段创造性储备、四层退守论证与 OA 答复草拟方法论。 |
 
 ### 参考来源
 

@@ -186,6 +186,8 @@ Evaluated but not adopted: large inline plotting snippets from [`AcademicForge/s
 
 A patent workbench skill for Claude Desktop, Codex, and other agents with file-reading, web-search, and document-writing capabilities. It helps turn project materials, code, design documents, or PPTs into candidate patent points and a structured technical disclosure draft. When a notice, cited references, and original application files are available, it can also help analyze office actions and draft response text.
 
+This skill focuses on a **zero-dependency, plain-Markdown, cross-agent lightweight workflow**, featuring upfront inventive-step reserves during technical disclosure, a four-layer fallback inventiveness argumentation framework, and office-action response drafting support. If you need a heavy local toolchain with Python search crawlers, the four-part patent application suite, vector case libraries, or full automated Word export, consider using the upstream [`handsomestWei/patent-disclosure-skill`](https://github.com/handsomestWei/patent-disclosure-skill) directly (the two complement each other and can be used side by side).
+
 ### What it can help with
 
 - Intake a technical topic, project materials, inventors, assignees, output path, and desensitization requirements.
@@ -229,6 +231,7 @@ Revise section 3 of the existing disclosure and add one embodiment.
 | Generic patent-writing prompts | Includes project scanning, patent-point mining, prior-art search, disclosure drafting, self-check, and iteration handling. |
 | Claude Code-only patent workflows | Reworked as a cross-agent workflow for Claude Desktop, Codex, or other agents with file, web-search, and writing tools; Desktop Commander is only an optional Claude Desktop enhancement. |
 | Manual disclosure templates | Helps reason through technical problems, technical effects, prior-art differences, and claim skeletons before drafting. |
+| Heavy upstream toolkits (such as [`handsomestWei/patent-disclosure-skill`](https://github.com/handsomestWei/patent-disclosure-skill)) | Upstream provides a 10-module full pipeline with local Python/Playwright/vector-store/Word scripts; this skill stays zero-dependency and plain-text out of the box, emphasizing upfront inventive-step reserves, four-layer fallback argumentation, and OA response drafting methodology. |
 
 ### References and lineage
 
