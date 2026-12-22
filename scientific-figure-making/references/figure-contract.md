@@ -1,6 +1,6 @@
 ---
 created: 2026-05-28 17:27
-updated: 2026-05-28 17:27
+updated: 2026-12-22
 ---
 # Figure Contract
 
@@ -15,6 +15,9 @@ Adapted from Nature-figure practice.
 Core conclusion (one sentence):
   _______________________________________________
 
+Competing reading to rule out (strongest plausible misreading):
+  _______________________________________________
+
 Evidence hierarchy:
   Primary panel (must show):   ________________
   Supporting panels:           ________________
@@ -27,27 +30,32 @@ Backend:
   [ ] Python / matplotlib    [ ] R (see r-backend.md)
 
 Statistics to display:
-  Error bars:  ________________  (SD / SE / 95% CI?)
-  Significance: _______________  (p-value / FDR / BF?)
-  Effect size:  _______________  (optional but preferred)
+  Independent unit: ____________  (e.g., individual / breed / tank)
+  Error bars:       ____________  (SD / SE / 95% CI?)
+  Significance:     ____________  (p-value / FDR / BF?)
+  Effect size:      ____________  (optional but preferred)
 
 Export constraints:
-  Journal:      _______________
-  Required DPI: _______________  (default: 300)
-  Format:       _______________  (PDF+PNG / SVG+PNG)
-  Max panels:   _______________
-  Editable text needed: [ ] Yes  [ ] No
+  Journal:                _______________
+  Target placed width mm: _______________  (e.g., Nature 89 / 183 mm)
+  Required DPI:           _______________  (default: 300)
+  Format:                 _______________  (PDF+PNG / SVG+PNG)
+  Shared style.json:      [ ] Yes (path: ________)  [ ] Single figure
+  Max panels:             _______________
+  Editable text needed:   [ ] Yes  [ ] No
 ```
 
-### Journal column widths (mm → inches)
+### Journal column widths & print targets (mm -> inches)
 
-| Journal | Single column | Double column | Max height |
-|---------|--------------|---------------|------------|
-| **Nature** / Nature sub-journals | 89 mm (3.5 in) | 183 mm (7.2 in) | 247 mm |
-| **Science** | 55 mm (2.2 in) | 175 mm (6.9 in) | 230 mm |
-| **Cell** | 85 mm (3.35 in) | 178 mm (7.0 in) | 228 mm |
-| **PLOS ONE / PLOS Genetics** | 83 mm (3.27 in) | 173 mm (6.81 in) | 225 mm |
-| **BMC Genomics / Genome Biol.** | 85 mm (3.35 in) | 170 mm (6.7 in) | 225 mm |
+These are working targets; always check the exact journal's latest author guide or editor instructions first.
+
+| Journal | Widths (mm) | Max height | Body type (placed) | Panel letters | Min stroke |
+|---------|-------------|------------|--------------------|---------------|------------|
+| **Nature** / Nature sub-journals | 89 or 183 | 170 mm (Extended Data: 247 mm) | 5–7 pt | lowercase bold **a b c**, 8 pt | -- (internal guide: ≥ 0.5 pt) |
+| **Science** | 57, 121, or 184 | 230 mm | 6–9 pt (target ~7 pt) | uppercase **A B C**, 10 pt | ≥ 0.5 pt |
+| **Cell** (confirm with editor) | 85, 114, or 174 | 228 mm | 6–8 pt | uppercase **A B C**, 8 pt | ≥ 0.5 pt |
+| **PLOS ONE / PLOS Genetics** | 66.8–190.5 (TIFF/EPS) | 222.3 mm | 8–12 pt | bold **A B C** | ≥ 0.5 pt |
+| **BMC Genomics / Genome Biol.** | 85 or 170 | 225 mm | 7–10 pt | bold **a b c** | ≥ 0.5 pt |
 
 ```python
 mm_to_in = lambda mm: mm / 25.4
@@ -131,7 +139,19 @@ Export: PDF + PNG, 300 DPI, editable SVG for panel B
 | Colour assignment is arbitrary | Contract not filled -- no qualitative group list |
 | Four panels but only one has a clear message | Evidence hierarchy not defined -- cut redundant panels |
 | Chart type changed three times during revision | Contract filled too late -- chart type derived from aesthetics not logic |
-| Reviewer says "Fig 2 is confusing" | Panel order violates evidence hierarchy -- primary not Panel A |
+| Reviewer says "Fig 2 is confusing" | Panel order violates evidence hierarchy -- primary evidence lacks top visual priority (a minimal framing schematic may precede it) |
+
+---
+
+## Structurally distinct prototypes (for complex figures)
+
+When a complex multi-panel figure warrants comparing candidate designs before finalizing, **changing palette, whitespace, or panel letters alone does not count as a distinct option**. Keep the input records, claim, controls, and target width identical, and vary the **reading order or primary comparison axis** across candidates:
+
+| Route | Opening view | Visual link | Main risk to inspect |
+|---|---|---|---|
+| **Evidence-first** | Decisive quantitative contrast (including negative results) | Compact schematic or locus context tucked beside it | Reader may need an extra lookup to trace a specimen |
+| **Mechanism-first** | Minimal hypothesis, assay, or sequence frame | Align measured states beneath each step | Proposed arrows can look observed unless explicitly dashed/labelled |
+| **Integrated** | One entity, locus, or hypothesis per row | Drawing + data + denominator + exception share a row | Repeated graphics can crowd quantitative differences |
 
 ---
 
@@ -141,3 +161,4 @@ Export: PDF + PNG, 300 DPI, editable SVG for panel B
 - [design-theory.md](design-theory.md) -- palette policy and layout rules
 - [api.md](api.md) -- POPGEN_PALETTE colour assignments
 - [common-patterns.md](common-patterns.md) -- PCA, admixture, Manhattan code patterns
+- [manuscript-and-schematics.md](manuscript-and-schematics.md) -- shared `style.json`, evidence-bound schematics, and graphical abstracts

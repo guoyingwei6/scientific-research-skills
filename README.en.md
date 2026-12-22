@@ -143,7 +143,11 @@ It supports both Python and R workflows. Python is used for matplotlib/seaborn-s
 - Decide whether Python or R is the right backend.
 - Apply publication-oriented typography, palettes, layout, legends, vector export, and DPI rules.
 - Use color-blind-safe palettes and grayscale checks.
-- Check figures against submission requirements and common pitfalls.
+- Check figures against submission requirements and common pitfalls, separating independent observational units, explicit compound join keys, and missing/censored vs. true-zero values.
+- Support a manuscript-wide `style.json` so main and supplementary figures share locked entity colours, markers, line styles, labels, ordering, and units.
+- Cover evidence-bound schematics and graphical abstracts (hide-the-drawing test, no causal arrows on purely correlational claims, measured vs. schematic boundaries, and thumbnail survival).
+- Include an optional CLI helper `scripts/figure_preflight.py` that computes scaled PDF font sizes and stroke widths at target column width (mm), checks font embedding / drawn Type 3 glyphs / cross-line text overlaps, and renders a 5-view proof sheet (Original, Grayscale, Protanopia, Deuteranopia, Tritanopia; raster inputs support the 5-view colour proof only).
+- Enforce blind-read-first review plus independent source-table reconciliation, and 4 lightweight sanity checks for reusable plotting scripts (row-order invariance, duplicate/missing-key errors, dynamic data-driven labels/counts, and extreme values/labels at placed width).
 
 ### Typical prompts
 
@@ -177,8 +181,9 @@ The original structure came from [`ChenLiu-1996/figures4papers`](https://github.
 | [`ChenLiu-1996/figures4papers`](https://github.com/ChenLiu-1996/figures4papers) | Starting implementation, publication-figure references, demos, and plotting patterns. |
 | [`Yuan1z0825/nature-skills`](https://github.com/Yuan1z0825/nature-skills) | Ideas from `nature-figure`: R backend, Figure Contract, `figure-contract.md`, `r-backend.md`, and population-genetics figure types. |
 | [`AcademicForge/scientific-visualization`](https://github.com/AcademicForge/scientific-visualization) | Okabe-Ito palette, grayscale checks, journal column-width references, and submission checklist. |
+| [`JLSteenwyk/iris`](https://github.com/JLSteenwyk/iris) | Print-width scaled type/stroke preflight, 5-view grayscale/CVD proof sheets, manuscript-wide `style.json`, blind-read plus independent source reconciliation, observational-unit/key fidelity, structurally distinct prototypes, reusable-script sanity checks, and evidence-bound schematic/graphical-abstract rules. |
 
-Evaluated but not adopted: large inline plotting snippets from [`AcademicForge/scientific-visualization`](https://github.com/AcademicForge/scientific-visualization), because they consumed context without adding decision structure; Flexoki colors, because they are better suited to UI/code aesthetics than scientific color-blind-safe figures.
+Evaluated but not adopted: large inline plotting snippets from [`AcademicForge/scientific-visualization`](https://github.com/AcademicForge/scientific-visualization), because they consumed context without adding decision structure; Flexoki colors, because they are better suited to UI/code aesthetics than scientific color-blind-safe figures; and from [`JLSteenwyk/iris`](https://github.com/JLSteenwyk/iris), the 17-skill split layout, `pypubfigs`/`ggpubfigs`/`colorspacious` dependencies, anatomical specimen illustration templates, and static gallery site builder, which add routing and runtime overhead without improving core population-genomics workflows.
 
 ## patent-workbench-skill
 

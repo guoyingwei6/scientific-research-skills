@@ -141,7 +141,11 @@
 - 判断 Python 还是 R 更合适。
 - 应用出版级字体、配色、排版、图例、矢量导出和 DPI 规则。
 - 使用色盲安全配色和灰度检查。
-- 根据投稿要求和常见坑检查图。
+- 根据投稿要求和常见坑检查图，并区分独立生物观测单位、嵌套/配对主键、缺失/删失与真实 0。
+- 支持整篇论文共享单一 `style.json` 锁死跨图配色/符号/线型/顺序与单位，避免多图风格漂移。
+- 覆盖与数据绑定的机制示意图与 Graphical Abstract 硬约束（遮图自测、相关性禁画因果箭头、实测与示意边界分离、缩略图级可读）。
+- 提供可选印前预检脚本 `scripts/figure_preflight.py`：按目标印刷栏宽（mm）实算 PDF 缩放后字号/线宽、检查字体嵌入/Type 3/跨行文字重叠，并生成原图/灰度/三类色盲（Protanopia/Deuteranopia/Tritanopia）5 联审校拼图（光栅输入仅做 5 联颜色校样）。
+- 内置「先盲读成品、再独立反查原表」审图闭环及可复用脚本 4 项轻量边界自测（行序无关、重复/缺失键显式报错、标题/计数动态计算、极端值与长标签不裁切）。
 
 ### 典型用法
 
@@ -175,8 +179,9 @@
 | [`ChenLiu-1996/figures4papers`](https://github.com/ChenLiu-1996/figures4papers) | 起始实现、出版级作图 reference、demo 和作图模式。 |
 | [`Yuan1z0825/nature-skills`](https://github.com/Yuan1z0825/nature-skills) | 参考其中 `nature-figure` 的思路：R backend、Figure Contract、`figure-contract.md`、`r-backend.md` 和群体遗传学图型。 |
 | [`AcademicForge/scientific-visualization`](https://github.com/AcademicForge/scientific-visualization) | Okabe-Ito 配色、灰度检查、期刊列宽参考和 submission checklist。 |
+| [`JLSteenwyk/iris`](https://github.com/JLSteenwyk/iris) | 按最终印刷栏宽反算缩放字号/线宽、灰度+三类色盲 5 联审校拼图、整篇论文共享 `style.json`、先盲读再独立反查原表、独立观测单位与复合主键校验、真正不同的多方案原型标准、可复用脚本边界自测及机制图/Graphical Abstract 硬原则。 |
 
-评估但没有采纳：[`AcademicForge/scientific-visualization`](https://github.com/AcademicForge/scientific-visualization) 中大量内联代码片段，因为它们占用上下文但没有增加决策结构；Flexoki 配色，因为它更适合 UI/代码审美，不适合作为科学图的色盲安全配色。
+评估但没有采纳：[`AcademicForge/scientific-visualization`](https://github.com/AcademicForge/scientific-visualization) 中大量内联代码片段，因为它们占用上下文但没有增加决策结构；Flexoki 配色，因为它更适合 UI/代码审美，不适合作为科学图的色盲安全配色；[`JLSteenwyk/iris`](https://github.com/JLSteenwyk/iris) 的 17 技能拆包结构、`pypubfigs`/`ggpubfigs`/`colorspacious` 强依赖、植物/标本解剖模板库及静态网页构建器，因为它们会明显增加路由开销与环境依赖。
 
 ## patent-workbench-skill
 
